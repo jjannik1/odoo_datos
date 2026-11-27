@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Visor SQL Odoo - GitHub Pages</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+      background: #f5f7fa;
+      color: #1f2937;
+    }
+    .panel {
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+      margin-bottom: 20px;
+    }
+    .controles {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    select, button {
+      padding: 8px 14px;
+      font-size: 14px;
+      border-radius: 6px;
+      border: 1px solid #d1d5db;
+    }
+    button {
+      background: #2563eb;
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    button:hover { background: #1d4ed8; }
+    button:disabled { background: #9ca3af; cursor: not-allowed; }
+    button.secundario { background: #4b5563; }
+    textarea {
+      width: 100%;
+      height: 110px;
+      font-family: monospace;
+      font-size: 14px;
+      padding: 10px;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      box-sizing: border-box;
+      margin-bottom: 10px;
+    }
+    .estado {
+      font-size: 14px;
+      padding: 10px;
+      border-radius: 6px;
+      background: #e0f2fe;
+      color: #0369a1;
+      margin-bottom: 15px;
+    }
+    .error {
+      background: #fee2e2;
+      color: #b91c1c;
+    }
+    .tabla-contenedor {
+      overflow-x: auto;
+      max-height: 600px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th, td {
+      border: 1px solid #e5e7eb;
+      padding: 8px 10px;
+      text-align: left;
+      white-space: nowrap;
+      max-width: 300px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    th {
+      background: #f3f4f6;
+      position: sticky;
+      top: 0;
+    }
+    tr:nth-child(even) { background: #f9fafb; }
+  </style>
+</head>
+<body>
+
+  <div class="panel">
+    <h2>Consultas SQL (Odoo SQLite)</h2>
+    <div id="estado" class="estado">Iniciando motor SQLite...</div>
+
+    <div class="controles">
+      <select id="selector-tablas" disabled>
+        <option value="">Cargando tablas...</option>
+      </select>
+      <button id="btn-ejecutar" disabled>Ejecutar SQL (Ctrl + Enter)</button>
+      <button id="btn-limpiar-cache" class="secundario" title="Úsalo si actualizas el archivo odoo.sqlite">Recargar BD</button>
+    </div>
+
+    <textarea id="editor-sql" placeholder="Escribe tu consulta SQL aquí...">SELECT name FROM sqlite_master WHERE type='table' ORDER BY name LIMIT 20;</textarea>
+  </div>
+
+  <div class="panel">
+    <div id="info-resultados" style="margin-bottom: 10px; font-weight: 600;"></div>
+    <div class="tabla-contenedor" id="contenedor-tabla"></div>
+  </div>
+
+  <script src="./sql-wasm.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
