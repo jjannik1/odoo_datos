@@ -96,7 +96,6 @@
   <div class="panel">
     <h2>Consultas SQL (Odoo PostrgreSQL)</h2>
     <div id="estado" class="estado">Iniciando motor SQLite...</div>
-    <div>Si sale un error en rojo, se puede ignorarlo al cagar la base de datos porque no encuentra una tabla</div>
 
     <div class="controles">
       <select id="selector-tablas" disabled>
@@ -108,7 +107,10 @@
 </button>
     </div>
 
-    <textarea id="editor-sql" placeholder="Escribe tu consulta SQL aquí...">SELECT name FROM sqlite_master WHERE type='table' ORDER BY name LIMIT 20;</textarea>
+    <textarea id="editor-sql" placeholder="Escribe tu consulta SQL aquí...">SELECT tablename AS name
+FROM pg_tables
+WHERE schemaname = 'public'
+ORDER BY tablename;</textarea>
   </div>
 
   <div class="panel">
