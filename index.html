@@ -102,7 +102,9 @@
         <option value="">Cargando tablas...</option>
       </select>
       <button id="btn-ejecutar" disabled>Ejecutar SQL (Ctrl + Enter)</button>
-      <button id="btn-limpiar-cache" class="secundario" title="Úsalo si actualizas el archivo odoo.sqlite">Recargar BD</button>
+      <button id="btn-recargar" class="secundario">
+    Recargar BD
+</button>
     </div>
 
     <textarea id="editor-sql" placeholder="Escribe tu consulta SQL aquí...">SELECT name FROM sqlite_master WHERE type='table' ORDER BY name LIMIT 20;</textarea>
@@ -113,7 +115,6 @@
     <div class="tabla-contenedor" id="contenedor-tabla"></div>
   </div>
 
-  <script src="./sql-wasm.js"></script>
-  <script src="./app.js"></script>
+<script type="module" src="./app.js"></script>
 </body>
 </html>
